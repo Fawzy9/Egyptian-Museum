@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Pharaoh Recognition - Egyptian Museum</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="hieroglyph">𓁍</span>
+                <span>Egyptian Museum</span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#recognition" class="nav-link">Recognition</a></li>
+                <li><a href="#statues" class="nav-link">Statues</a></li>
+                <li><a href="#history" class="nav-link">History</a></li>
+            </ul>
+            <div class="nav-toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <div class="home-content">
+            <div class="home-text">
+                <h1 class="main-title">Welcome to the <span class="gold-text">Egyptian Museum</span></h1>
+                <p class="subtitle">Discover the wonders of ancient Egypt through our interactive recognition system</p>
+                <p class="description">
+                    Explore the majestic world of pharaohs and their timeless artifacts. 
+                    Our museum houses one of the most extensive collections of ancient Egyptian 
+                    artifacts in the world, spanning over 7,000 years of history.
+                </p>
+                <div class="home-buttons">
+                    <a href="#recognition" class="btn btn-primary">Try Recognition</a>
+                    <a href="#about" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="home-image">
+                <div class="image-frame">
+                    <img src="backs.jpg" alt="Egyptian Museum Interior">
+                    <div class="image-overlay">
+                        <p>The Great Hall of the Egyptian Museum</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <a href="#about"><i class="fas fa-chevron-down"></i></a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="section-header">
+            <h2>About Our Museum</h2>
+            <div class="header-line"></div>
+        </div>
+        <div class="about-content">
+            <div class="about-card">
+                <div class="about-icon">
+                    <i class="fas fa-monument"></i>
+                </div>
+                <h3>Ancient Collection</h3>
+                <p>Over 120,000 artifacts from various periods of ancient Egyptian history, including the Old Kingdom, Middle Kingdom, and New Kingdom.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3>Royal Treasures</h3>
+                <p>The largest collection of pharaonic antiquities in the world, featuring treasures from the tombs of Tutankhamun and other royal figures.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">
+                    <i class="fas fa-hat-wizard"></i>
+                </div>
+                <h3>Interactive Experience</h3>
+                <p>Our innovative recognition system allows you to identify and learn about statues using your device's camera.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recognition Section -->
+    <section id="recognition" class="section">
+        <div class="section-header">
+            <h2>Pharaoh Recognition System</h2>
+            <div class="header-line"></div>
+            <p class="section-subtitle">Use your camera to scan and identify ancient Egyptian statues</p>
+        </div>
+        
+        <div class="recognition-container">
+            <div class="camera-section">
+                <div class="camera-frame">
+                    <video id="video" autoplay playsinline></video>
+                    <div class="camera-overlay">
+                        <div class="scan-line"></div>
+                    </div>
+                </div>
+                <div class="button-container">
+                    <button class="btn btn-primary" id="identify-btn" onclick="identify()">
+                        <i class="fas fa-search"></i> <span class="btn-text">Identify Statue</span>
+                    </button>
+                    <button class="btn btn-secondary" id="toggle-camera" onclick="toggleCamera()">
+                        <i class="fas fa-camera-rotate"></i> <span class="btn-text">Switch Camera</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="result-section">
+                <div id="result-box">
+                    <div class="result-header">
+                        <h2 id="result-title">Waiting for scan...</h2>
+                        <div class="result-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="result-body">
+                        <p id="result-info">Point your camera at an Egyptian statue or image to identify it.</p>
+                        <div class="result-details" id="result-details">
+                            <!-- التفاصيل الإضافية ستضاف هنا ديناميكيًا -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Label Section -->
+                <div class="label-section">
+                    <h3>Pharaoh Name Translator</h3>
+                    <p>Enter your name to see it in ancient Egyptian hieroglyphs</p>
+                    
+                    <div class="label-input-group">
+                        <input type="text" id="pharaoh-input" placeholder="Enter your name in English...">
+                        <button class="btn btn-gold" onclick="convertName()">
+                            <i class="fas fa-language"></i> <span class="btn-text">Translate</span>
+                        </button>
+                    </div>
+                    
+                    <div class="label-result">
+                        <p id="pharaoh-result"></p>
+                        <button id="download-btn" onclick="downloadName()" class="btn btn-small">
+                            <i class="fas fa-download"></i> <span class="btn-text">Download</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statues Section -->
+    <section id="statues" class="section">
+        <div class="section-header">
+            <h2>Featured Statues</h2>
+            <div class="header-line"></div>
+            <p class="section-subtitle">Explore our collection of iconic Egyptian statues</p>
+        </div>
+        
+        <div class="statues-grid">
+            <div class="statue-card">
+                <div class="statue-image">
+                    <img src="15.jpg" alt="Nefertiti" loading="lazy">
+                </div>
+                <div class="statue-info">
+                    <h3>Nefertiti</h3>
+                    <p>Queen of Egypt and wife of Pharaoh Akhenaten, known for her legendary beauty.</p>
+                    <div class="statue-period">14th Century BC</div>
+                </div>
+            </div>
+            
+            <div class="statue-card">
+                <div class="statue-image">
+                    <img src="tot.jpg" alt="Tutankhamun" loading="lazy">
+                </div>
+                <div class="statue-info">
+                    <h3>Tutankhamun</h3>
+                    <p>The young pharaoh whose intact tomb revealed unimaginable treasures <a href="tomb_puzzle.html">Click here</a> to visit room.</p>
+                    <div class="statue-period">14th Century BC</div>
+                </div>
+            </div>
+            
+            <div class="statue-card">
+                <div class="statue-image">
+                    <img src="r.jpg" alt="Ramses II" loading="lazy">
+                </div>
+                <div class="statue-info">
+                    <h3>Ramses II</h3>
+                    <p>One of Egypt's greatest pharaohs, known for his military campaigns and monumental constructions.</p>
+                    <div class="statue-period">13th Century BC</div>
+                </div>
+            </div>
+            
+            <div class="statue-card">
+                <div class="statue-image">
+                    <img src="c.jpeg" alt="Cleopatra" loading="lazy">
+                </div>
+                <div class="statue-info">
+                    <h3>Cleopatra</h3>
+                    <p>The last active ruler of the Ptolemaic Kingdom of Egypt, known for her intelligence and political acumen.</p>
+                    <div class="statue-period">1st Century BC</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="section">
+        <div class="section-header">
+            <h2>Egyptian History Timeline</h2>
+            <div class="header-line"></div>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">3100-2686 BC</div>
+                <div class="timeline-content">
+                    <h3>Early Dynastic Period</h3>
+                    <p>Unification of Upper and Lower Egypt under King Narmer, establishment of the first dynasty.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2686-2181 BC</div>
+                <div class="timeline-content">
+                    <h3>Old Kingdom</h3>
+                    <p>Age of pyramid builders, construction of the Great Pyramids of Giza.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">1550-1069 BC</div>
+                <div class="timeline-content">
+                    <h3>New Kingdom</h3>
+                    <p>Egypt's golden age, reign of famous pharaohs like Hatshepsut, Thutmose III, Akhenaten, and Ramses II.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">332-30 BC</div>
+                <div class="timeline-content">
+                    <h3>Ptolemaic Period</h3>
+                    <p>Greek rule of Egypt ending with the death of Cleopatra VII and Roman annexation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="hieroglyph">𓁍</span>
+                <h3>Egyptian Museum</h3>
+                <p>Preserving the legacy of ancient Egypt</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#recognition">Recognition System</a></li>
+                    <li><a href="#statues">Statues Collection</a></li>
+                    <li><a href="#history">History</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Tahrir Square, Cairo, Egypt</p>
+                <p><i class="fas fa-phone"></i> +20 2 2578-2448</p>
+                <p><i class="fas fa-envelope"></i> info@egyptianmuseum.gov.eg</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Egyptian Museum. All rights reserved. | Pharaoh Recognition System v2.0</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

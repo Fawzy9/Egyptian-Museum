@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharaoh's Riddle</title>
+    <style>
+        html {
+    scroll-behavior: smooth;
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+         html {
+    scroll-behavior: auto; 
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: #f5f0e1;
+    background:
+        linear-gradient(rgba(10, 8, 5, 0.85), rgba(15, 12, 8, 0.9)),
+        url("pulz.jpg") center / cover no-repeat;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    font-family: 'Cinzel', 'Cormorant Garamond', serif;
+}
+        .ancient-parchment {
+            width: 100%;
+            max-width: 1200px;
+            background: 
+                linear-gradient(to bottom, #1a160e, #14110a),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" opacity="0.05"><path d="M200,100 Q250,50 300,100 T400,100" stroke="%23d4af37" fill="none"/></svg>');
+            border: 12px solid transparent;
+            border-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="M0,20 L20,0 L80,0 L100,20 L100,80 L80,100 L20,100 L0,80 Z" fill="%238a6e2f"/></svg>') 30 stretch;
+            border-radius: 2px;
+            padding: 40px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.8),
+                inset 0 0 100px rgba(139, 115, 85, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ancient-parchment::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(184, 156, 90, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 3px double #b89c5a;
+            position: relative;
+        }
+        
+        .header::after {
+            content: "𓋹";
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #14110a;
+            padding: 0 25px;
+            font-size: 28px;
+            color: #d4af37;
+        }
+        
+        h1 {
+            color: #f2d28b;
+            font-size: 3.2rem;
+            text-shadow: 
+                2px 2px 4px rgba(0, 0, 0, 0.8),
+                0 0 20px rgba(212, 175, 55, 0.3);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #d1b67c;
+            font-size: 1.3rem;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 1000px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Riddle Column */
+        .riddle-column {
+            background: 
+                linear-gradient(to bottom, #2a2215, #1e180f),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.03"><rect x="10" y="10" width="80" height="80" stroke="%23d4af37" fill="none"/></svg>');
+            border: 4px solid #8a6e2f;
+            border-radius: 4px;
+            padding: 35px;
+            position: relative;
+            box-shadow: 
+                inset 0 0 30px rgba(0, 0, 0, 0.5),
+                0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .column-title {
+            color: #f2d28b;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #8a6e2f;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+        
+        .riddle-text {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: #f0e6d2;
+            text-align: center;
+            font-style: italic;
+            padding: 0 10px;
+        }
+        
+        .highlight {
+            color: #f2d28b;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(242, 210, 139, 0.3);
+        }
+        
+        /* Gods Column */
+        .gods-column {
+            background: 
+                linear-gradient(to bottom, #2a2215, #1e180f),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.03"><circle cx="50" cy="50" r="30" stroke="%23d4af37" fill="none"/></svg>');
+            border: 4px solid #8a6e2f;
+            border-radius: 4px;
+            padding: 35px;
+            box-shadow: 
+                inset 0 0 30px rgba(0, 0, 0, 0.5),
+                0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .gods-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .god-tile {
+            background: linear-gradient(145deg, #3a2e1a, #2a2215);
+            border: 3px solid #8a6e2f;
+            border-radius: 6px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .god-tile::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .god-tile:hover {
+            border-color: #d4af37;
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 
+                0 15px 30px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(212, 175, 55, 0.2);
+        }
+        
+        .god-tile:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .god-tile.selected {
+            border-color: #8fbc8f;
+            background: linear-gradient(145deg, #3a4a2a, #2a3a1a);
+            box-shadow: 
+                0 0 25px rgba(143, 188, 143, 0.4),
+                inset 0 0 20px rgba(143, 188, 143, 0.1);
+        }
+        
+        .glyph {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: #f2d28b;
+            text-shadow: 0 0 15px rgba(242, 210, 139, 0.5);
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.7));
+        }
+        
+        .god-name {
+            font-weight: 700;
+            color: #f0e6d2;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        
+        .god-value {
+            color: #d1b67c;
+            font-size: 1.1rem;
+            background: rgba(40, 32, 20, 0.5);
+            padding: 6px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        
+        /* Sequence Section */
+        .sequence-section {
+            background: 
+                linear-gradient(to bottom, #2a2215, #1e180f),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.03"><polygon points="50,10 90,90 10,90" stroke="%23d4af37" fill="none"/></svg>');
+            border: 4px solid #8a6e2f;
+            border-radius: 4px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 
+                inset 0 0 30px rgba(0, 0, 0, 0.5),
+                0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .sequence-title {
+            color: #f2d28b;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+        
+        .sequence-display {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+        
+        .sequence-orb {
+            width: 100px;
+            height: 130px;
+            background: linear-gradient(145deg, #3a2e1a, #2a2215);
+            border: 4px solid #8a6e2f;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.4s ease;
+            box-shadow: 
+                inset 0 0 20px rgba(0, 0, 0, 0.5),
+                0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .sequence-orb.filled {
+            border-color: #d4af37;
+            background: linear-gradient(145deg, #4a3e2a, #3a3215);
+            box-shadow: 
+                inset 0 0 30px rgba(212, 175, 55, 0.2),
+                0 10px 25px rgba(212, 175, 55, 0.2);
+        }
+        
+        .orb-number {
+            position: absolute;
+            top: -18px;
+            background: linear-gradient(to bottom, #b89c5a, #8a6e2f);
+            color: #1a160e;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Controls */
+        .controls-section {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .control-btn {
+            flex: 1;
+            padding: 22px;
+            background: linear-gradient(to bottom, #8a6e2f, #6d5c3a);
+            border: 3px solid #b89c5a;
+            border-radius: 8px;
+            color: #1a160e;
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.2);
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .control-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .control-btn:hover {
+            background: linear-gradient(to bottom, #d4af37, #b89c5a);
+            border-color: #f0e6d2;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        .control-btn:hover::before {
+            left: 100%;
+        }
+        
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            background: linear-gradient(to bottom, #6d5c3a, #4a3c25);
+        }
+        
+        /* Message Area */
+        .message-area {
+            background: linear-gradient(to bottom, #2a2215, #1e180f);
+            border: 3px solid #8a6e2f;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .message {
+            color: #f0e6d2;
+            font-size: 1.4rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .message.success {
+            color: #b8e6b8;
+            text-shadow: 0 0 15px rgba(184, 230, 184, 0.5);
+        }
+        
+        .message.error {
+            color: #e6b8b8;
+            text-shadow: 0 0 15px rgba(230, 184, 184, 0.5);
+        }
+        
+        /* Tomb Portal */
+        .tomb-portal {
+            display: none;
+            text-align: center;
+            margin-top: 40px;
+            animation: portalPulse 2s infinite alternate;
+        }
+        
+        @keyframes portalPulse {
+            0% { 
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            100% { 
+                transform: scale(1.05);
+                filter: brightness(1.2);
+            }
+        }
+        
+        .portal-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #8a6e2f, #d4af37, #8a6e2f);
+            background-size: 200% 100%;
+            animation: gradientShift 3s infinite;
+            color: #1a160e;
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 700;
+            padding: 25px 60px;
+            border: 4px solid #f2d28b;
+            border-radius: 12px;
+            box-shadow: 
+                0 0 40px rgba(212, 175, 55, 0.8),
+                0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .portal-link:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 0 60px rgba(212, 175, 55, 1),
+                0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .ancient-parchment {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .content-grid {
+                gap: 25px;
+            }
+            
+            .gods-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sequence-display {
+                gap: 15px;
+            }
+            
+            .sequence-orb {
+                width: 80px;
+                height: 110px;
+            }
+            
+            .controls-section {
+                flex-direction: column;
+            }
+        }
+        
+        /* Hint Box */
+        .hint-box {
+            background: linear-gradient(to bottom, #2a2215, #1e180f);
+            border: 2px solid #8a6e2f;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+            font-style: italic;
+            color: #d1b67c;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="ancient-parchment">
+        <div class="header">
+            <h1>𓋹 PHARAOH'S ENIGMA 𓋹</h1>
+            <p class="subtitle">Unlock the ancient tomb by solving the sacred riddle</p>
+        </div>
+        
+        <div class="content-grid">
+            <!-- Left Column: Riddle -->
+            <div class="riddle-column">
+                <h2 class="column-title">𓊹 SACRED RIDDLE 𓊹</h2>
+                <div class="riddle-text">
+                    "Four guardians stand before the gate,<br>
+                    Their <span class="highlight">values hidden</span>, sealed by fate.<br><br>
+                    
+                    <span class="highlight">First</span>, the sky with falcon's sight,<br>
+                    <span class="highlight">Second</span>, the sun with golden light,<br>
+                    <span class="highlight">Third</span>, the scribe with wisdom's might,<br>
+                    <span class="highlight">Fourth</span>, the guide through endless night.<br><br>
+                    
+                    Arrange their essence in sacred line,<br>
+                    To open the tomb that's truly divine."
+                </div>
+                
+                <div class="hint-box">
+                    The riddle reveals the order: Sky → Sun → Wisdom → Afterlife
+                </div>
+            </div>
+            
+            <!-- Right Column: Gods -->
+            <div class="gods-column">
+                <h2 class="column-title">𓆣 DIVINE GUARDIANS 𓆣</h2>
+                <div class="gods-grid">
+                    
+                    
+                    <div class="god-tile" data-value="1" data-name="Ra">
+                        <div class="glyph">𓂀</div>
+                        <div class="god-name">RA</div>
+                        <div class="god-value">Value: 1</div>
+                        <div style="font-size: 0.9rem; color: #b89c5a; margin-top: 8px">Sun God</div>
+                    </div>
+
+                     <div class="god-tile" data-value="9" data-name="Anubis">
+                        <div class="glyph">𓃩</div>
+                        <div class="god-name">ANUBIS</div>
+                        <div class="god-value">Value: 9</div>
+                        <div style="font-size: 0.9rem; color: #b89c5a; margin-top: 8px">Afterlife God</div>
+                    </div>
+                      <div class="god-tile" data-value="4" data-name="Horus">
+                        <div class="glyph">𓁢</div>
+                        <div class="god-name">HORUS</div>
+                        <div class="god-value">Value: 4</div>
+                        <div style="font-size: 0.9rem; color: #b89c5a; margin-top: 8px">Sky God</div>
+                    </div>
+
+                    <div class="god-tile" data-value="6" data-name="Thoth">
+                        <div class="glyph">𓅬</div>
+                        <div class="god-name">THOTH</div>
+                        <div class="god-value">Value: 6</div>
+                        <div style="font-size: 0.9rem; color: #b89c5a; margin-top: 8px">Wisdom God</div>
+                    </div>
+                    
+                   
+                </div>
+                
+                <div class="hint-box">
+                    Click the gods in the order mentioned in the riddle
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sequence Display -->
+        <div class="sequence-section">
+            <h2 class="sequence-title">𓋴 SACRED SEQUENCE 𓋴</h2>
+            <div class="sequence-display">
+                <div class="sequence-orb" id="slot1">
+                    <div class="orb-number">1</div>
+                    <div style="font-size: 3rem; color: #8a6e2f; opacity: 0.7">?</div>
+                </div>
+                <div class="sequence-orb" id="slot2">
+                    <div class="orb-number">2</div>
+                    <div style="font-size: 3rem; color: #8a6e2f; opacity: 0.7">?</div>
+                </div>
+                <div class="sequence-orb" id="slot3">
+                    <div class="orb-number">3</div>
+                    <div style="font-size: 3rem; color: #8a6e2f; opacity: 0.7">?</div>
+                </div>
+                <div class="sequence-orb" id="slot4">
+                    <div class="orb-number">4</div>
+                    <div style="font-size: 3rem; color: #8a6e2f; opacity: 0.7">?</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Message Area -->
+        <div class="message-area">
+            <div class="message" id="message">
+                𓆣 Select the four guardians in the order described by the riddle 𓆣
+            </div>
+        </div>
+        
+        <!-- Controls -->
+        <div class="controls-section">
+            <button class="control-btn" id="checkBtn" disabled>
+                𓊃 TEST SACRED SEQUENCE
+            </button>
+            <button class="control-btn" id="resetBtn">
+                𓁶 CLEAR SELECTION
+            </button>
+        </div>
+        
+        <!-- Tomb Portal -->
+        <div class="tomb-portal" id="tombPortal">
+            <a href="https://my.matterport.com/show/?m=85n8j312Ur4" class="portal-link" id="tombAnchor">
+                🏺 ENTER THE PHARAOH'S TOMB 🏺
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const godTiles = document.querySelectorAll('.god-tile');
+            const orbs = document.querySelectorAll('.sequence-orb');
+            const checkBtn = document.getElementById('checkBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const messageEl = document.getElementById('message');
+            const tombPortal = document.getElementById('tombPortal');
+            
+            // Correct sequence
+            const correctSequence = [4, 1, 6, 9]; // Horus → Ra → Thoth → Anubis
+            
+            let userSequence = [];
+            let selectedTiles = new Set();
+            
+            // Click on god tiles
+            godTiles.forEach(tile => {
+                tile.addEventListener('click', function() {
+                    if (userSequence.length >= 4) {
+                        showMessage("Sequence complete! Test it or clear to try again.", "error");
+                        return;
+                    }
+                    
+                    const value = parseInt(this.dataset.value);
+                    const name = this.dataset.name;
+                    
+                    if (selectedTiles.has(value)) {
+                        showMessage(`${name} is already selected!`, "error");
+                        return;
+                    }
+                    
+                    // Add to sequence
+                    userSequence.push(value);
+                    selectedTiles.add(value);
+                    
+                    // Visual feedback
+                    this.classList.add('selected');
+                    
+                    // Update orb
+                    const orbIndex = userSequence.length - 1;
+                    const orb = orbs[orbIndex];
+                    
+                    orb.innerHTML = `
+                        <div class="orb-number">${orbIndex + 1}</div>
+                        <div class="glyph">${this.querySelector('.glyph').innerHTML}</div>
+                        <div style="font-size: 1.1rem; color: #f2d28b; margin-top: 10px">${value}</div>
+                    `;
+                    orb.classList.add('filled');
+                    
+                    // Update message
+                    const positions = ['First', 'Second', 'Third', 'Fourth'];
+                    showMessage(`𓁢 ${positions[orbIndex]} guardian selected: ${name}`, "");
+                    
+                    // Enable check button
+                    if (userSequence.length === 4) {
+                        checkBtn.disabled = false;
+                        showMessage("𓆣 All guardians chosen! Test your sequence...", "");
+                    }
+                });
+            });
+            
+            // Test sequence button
+            checkBtn.addEventListener('click', function() {
+                if (userSequence.length !== 4) return;
+                
+                // Check sequence
+                let isCorrect = true;
+                for (let i = 0; i < 4; i++) {
+                    if (userSequence[i] !== correctSequence[i]) {
+                        isCorrect = false;
+                        break;
+                    }
+                }
+                
+                if (isCorrect) {
+                    // ✅ Correct sequence
+                    showMessage("𓆣 The sacred sequence is correct! The tomb gate trembles...", "success");
+                    
+                    // Celebration effects
+                    godTiles.forEach(tile => {
+                        if (tile.classList.contains('selected')) {
+                            tile.style.borderColor = '#8fbc8f';
+                            tile.style.boxShadow = '0 0 30px rgba(143, 188, 143, 0.6)';
+                        }
+                    });
+                    
+                    orbs.forEach(orb => {
+                        orb.style.borderColor = '#8fbc8f';
+                        orb.style.boxShadow = '0 0 25px rgba(143, 188, 143, 0.4)';
+                    });
+                    
+                    // Show tomb portal
+                    setTimeout(() => {
+                        tombPortal.style.display = 'block';
+                        showMessage("𓇯 The portal is open! Prepare to enter...", "success");
+                        
+                        // Auto-redirect after 3 seconds (as requested)
+                        setTimeout(() => {
+                            showMessage("𓆣 Entering tomb in 3...", "success");
+                            let count = 3;
+                            const countdown = setInterval(() => {
+                                if (count > 1) {
+                                    showMessage(`𓆣 Entering tomb in ${count}...`, "success");
+                                    count--;
+                                } else if (count === 1) {
+                                    showMessage("𓆣 Entering now...", "success");
+                                    count--;
+                                } else {
+                                    clearInterval(countdown);
+                                    document.getElementById('tombAnchor').click();
+                                }
+                            }, 1000);
+                        }, 1000);
+                    }, 1000);
+                    
+                } else {
+                    // ❌ Incorrect sequence
+                    showMessage("𓁶 The sequence is incorrect. The gate remains sealed.", "error");
+                    
+                    // Visual feedback for wrong positions
+                    orbs.forEach((orb, i) => {
+                        if (userSequence[i] !== correctSequence[i]) {
+                            orb.style.borderColor = '#e6b8b8';
+                            orb.style.animation = 'shake 0.5s';
+                        }
+                    });
+                    
+                    // Add shake animation
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes shake {
+                            0%, 100% { transform: translateX(0); }
+                            20%, 60% { transform: translateX(-10px); }
+                            40%, 80% { transform: translateX(10px); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    setTimeout(() => {
+                        orbs.forEach(orb => orb.style.animation = '');
+                    }, 500);
+                }
+            });
+            
+            // Reset button
+            resetBtn.addEventListener('click', function() {
+                userSequence = [];
+                selectedTiles.clear();
+                
+                // Reset tiles
+                godTiles.forEach(tile => {
+                    tile.classList.remove('selected');
+                    tile.style.borderColor = '';
+                    tile.style.boxShadow = '';
+                });
+                
+                // Reset orbs
+                orbs.forEach((orb, i) => {
+                    orb.innerHTML = `
+                        <div class="orb-number">${i + 1}</div>
+                        <div style="font-size: 3rem; color: #8a6e2f; opacity: 0.7">?</div>
+                    `;
+                    orb.classList.remove('filled');
+                    orb.style.borderColor = '';
+                    orb.style.boxShadow = '';
+                    orb.style.animation = '';
+                });
+                
+                // Reset UI
+                showMessage("𓆣 Selection cleared. Listen to the riddle carefully...", "");
+                tombPortal.style.display = "none";
+                checkBtn.disabled = true;
+            });
+            
+            function showMessage(text, type) {
+                messageEl.textContent = text;
+                messageEl.className = "message";
+                if (type === "success") {
+                    messageEl.classList.add("success");
+                } else if (type === "error") {
+                    messageEl.classList.add("error");
+                }
+            }
+        });
+    </script>
+</body>
+</html>
